@@ -1,5 +1,6 @@
 import { planOf } from '../admission/plans.mjs';
 import { runOf } from '../admission/runs.mjs';
+import { pairForRun } from '../admission/pairs.mjs';
 import { caseOf } from '../observations/cleanup.mjs';
 import { lastFrame } from '../observations/frames.mjs';
 import { member } from '../policy/roster.mjs';
@@ -55,7 +56,7 @@ export function trace(state, actor, raw) {
   }));
   const exit = lastFrame(run);
   return {
-    run: run.id, timeline: coreTimeline(state, run), observations: sample,
+    run: run.id, pair: pairForRun(state, run.id)?.id ?? null, timeline: coreTimeline(state, run), observations: sample,
     omitted: observations.length - sample.length,
     verifiedExit: exit?.event === 'exit' ? exit.evidence : null,
   };

@@ -49,6 +49,10 @@ export function startRun(state, actor, raw, now) {
   member(state, actor, 'operator', record.project, record.host);
   ensure(actor === record.operator && !record.started && !record.cancelled && now >= record.start && now < record.end,
     'start_unavailable', '凭据非本人、已用或未在有效窗口');
+  const pairing = Object.values(state.pairs ?? {}).find((pair) =>
+    ['main', 'review'].some((side) => pair.members[side].run === record.id));
+  ensure(!pairing || pairing.started, 'pair_gated',
+    '该工作区属于成对联合任务，两侧就绪前须由 pair-start 统一宣布启动');
   const task = planOf(state, record.plan);
   const host = hostOf(state, record.host);
   ensure(usablePlan(task, now, record.end), 'approval_ended', '批准已停止');

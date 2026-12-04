@@ -1,5 +1,6 @@
 import { runOf } from '../admission/runs.mjs';
 import { planOf } from '../admission/plans.mjs';
+import { pairForRun } from '../admission/pairs.mjs';
 import { inputBlock } from '../policy/inputs.mjs';
 import { member } from '../policy/roster.mjs';
 import { code, digest, ensure, hash, hour, own, shape, text, time } from '../policy/values.mjs';
@@ -24,6 +25,11 @@ export function reviewResult(state, id, actor, raw, now) {
   shape(raw, ['kind', 'run', 'manifest', 'decision', 'until', 'reason']);
   const run = runOf(state, raw.run);
   member(state, actor, 'reviewer', run.project);
+  const pairing = pairForRun(state, run.id);
+  if (pairing) {
+    ensure(pairing.result?.decision === 'allow', 'pair_result_held',
+      pairing.result ? '整组结果已被阻止放行，不得单独发布该侧结果' : '成对任务须先办理整组结果，不能绕开联合闸门发布侧别结果');
+  }
   const task = planOf(state, run.plan);
   ensure(actor !== task.author && actor !== run.operator, 'result_independence', '结果发布须由独立人员复核');
   ensure(resultStatus(state, run, own(state.results, run.id), now) === 'awaiting_review',
@@ -61,5 +67,8 @@ export function resultView(state, actor, raw, at) {
   member(state, actor, audit ? 'auditor' : 'author', run.project);
   const status = resultStatus(state, run, record, at);
   const items = status === 'available' ? run.closed.artifacts : [];
-  return { run: run.id, status, items, ...(audit ? { review: record } : {}) };
+  const pairing = pairForRun(state, run.id);
+  return { run: run.id, status, items, ...(audit ? { review: record } : {}),
+    ...(pairing ? { pair: pairing.id, pairDecision: pairing.result?.decision ?? null,
+      pairSettled: Boolean(pairing.result) } : {}) };
 }

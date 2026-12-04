@@ -1,6 +1,7 @@
 import { propose, decide, stopPlan } from '../admission/plans.mjs';
 import { cancelRun, reserve, startRun } from '../admission/runs.mjs';
 import { clearHost, restrictHost } from '../admission/hosts.mjs';
+import { registerPair, confirmReady, startPair, replaceMember, reviewPairResult } from '../admission/pairs.mjs';
 import { closeRun, cleanup, openCase, resolveCase } from '../observations/cleanup.mjs';
 import { observationFile } from '../observations/intake.mjs';
 import { observe } from '../observations/frames.mjs';
@@ -12,6 +13,11 @@ import { code, ensure, own, shape, time } from '../policy/values.mjs';
 const flows = {
   propose: (s, c, raw) => propose(s, c.request, c.actor, raw, c.now),
   reserve: (s, c, raw) => reserve(s, c.request, c.actor, raw, c.now),
+  pair: (s, c, raw) => registerPair(s, c.request, c.actor, raw, c.now),
+  'pair-ready': (s, c, raw) => confirmReady(s, c.actor, raw, c.now),
+  'pair-start': (s, c, raw) => startPair(s, c.actor, raw, c.now),
+  'pair-replace': (s, c, raw) => replaceMember(s, c.actor, raw, c.now),
+  'pair-result': (s, c, raw) => reviewPairResult(s, c.request, c.actor, raw, c.now),
   'open-case': (s, c, raw) => openCase(s, c.request, c.actor, raw, c.now),
   'review-result': (s, c, raw) => reviewResult(s, c.request, c.actor, raw, c.now),
   ...Object.fromEntries(Object.entries({
@@ -30,12 +36,13 @@ export function transition(state, { actor, request, at, input }) {
     ensure(input.kind === 'init', 'initialize', '先经全站审计员登记名册');
     const roster = register(input.roster);
     const initial = { roster, now, plans: {}, runs: {}, cases: {}, frozenHosts: {},
-      clearanceReports: {}, inputStops: {}, restorations: {}, results: {} };
+      clearanceReports: {}, inputStops: {}, restorations: {}, results: {}, pairs: {} };
     auditor(initial, actor);
     return { state: initial, result: { status: 'initialized', site: roster.site } };
   }
   ensure(now >= state.now, 'time_order', '登记时间不得倒退');
   ensure(input && typeof input === 'object' && !Array.isArray(input), 'operation', '操作须为对象');
+  state.pairs ??= {};
   const apply = own(flows, input.kind);
   ensure(apply, 'operation', '未知办理操作');
   const result = apply(state, { actor, request, now }, input);

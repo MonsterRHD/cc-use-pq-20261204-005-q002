@@ -10,6 +10,7 @@ import { resultView } from '../observations/results.mjs';
 import { inputReport } from '../policy/inputs.mjs';
 import { hostOf, member, projectOf } from '../policy/roster.mjs';
 import { code, compare, ensure, minute, number, own, shape, time } from '../policy/values.mjs';
+import { pairView } from './pairs.mjs';
 
 function status(run, at) {
   if (run.closed) return run.closed.outcome;
@@ -127,7 +128,7 @@ function preview(state, actor, raw, at) {
 }
 
 const queries = { plan, run, runs, host, observations, case: caseDetail,
-  'input-impact': inputReport, utilization, trace, calendar, "cleanup-queue": cleanupQueue, 'result': resultView, preview };
+  'input-impact': inputReport, utilization, trace, calendar, "cleanup-queue": cleanupQueue, 'result': resultView, preview, pair: pairView };
 
 export function query(state, actor, raw, atText) {
   ensure(state, 'initialize', '资料库尚未登记');

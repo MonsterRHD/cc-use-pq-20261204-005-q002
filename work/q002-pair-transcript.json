@@ -1,0 +1,3342 @@
+{
+  "scenario": "q002-paired-workspaces",
+  "ranAt": "2026-12-04T10:32:33.625Z",
+  "db": "/workspace/work/q002-pair.sqlite",
+  "summary": {
+    "scenario": "q002-paired-workspaces",
+    "db": "/workspace/work/q002-pair.sqlite",
+    "waitSignals": [
+      "wait",
+      "wait",
+      "wait"
+    ],
+    "rebookSignal": "rebook",
+    "startSignal": "start",
+    "failedFieldVerification": "profile_mismatch",
+    "partialEviction": {
+      "reviewHostTotalsAt32": {
+        "cores": 0,
+        "memory": 0,
+        "scratch": 0
+      },
+      "mainHostTotalsAt32": {
+        "cores": 2,
+        "memory": 1024,
+        "scratch": 2048
+      }
+    },
+    "groupOutcome": "held",
+    "bypassBlocked": "pair_result_held",
+    "integrity": "consistent",
+    "auditThrough": 26
+  },
+  "checkpoints": {
+    "waitBeforeArrival": {
+      "pair": "joint-pair",
+      "phase": "coordination",
+      "signal": "wait",
+      "created": 1796346420000,
+      "by": "duty",
+      "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+      "started": null,
+      "coordination": {
+        "value": "wait",
+        "reasons": [],
+        "waitingFor": [
+          {
+            "side": "main",
+            "reason": "awaiting_arrival",
+            "arrival": 1796346600000
+          },
+          {
+            "side": "review",
+            "reason": "awaiting_arrival",
+            "arrival": 1796346840000
+          }
+        ],
+        "readyCount": 0,
+        "members": [
+          {
+            "side": "main",
+            "run": "main-ticket",
+            "start": 1796346600000,
+            "end": 1796349000000,
+            "ready": null
+          },
+          {
+            "side": "review",
+            "run": "review-ticket-1",
+            "start": 1796346840000,
+            "end": 1796348640000,
+            "ready": null
+          }
+        ]
+      },
+      "release": {
+        "eligible": false,
+        "status": "blocked",
+        "blockers": [
+          {
+            "side": "main",
+            "code": "not_closed"
+          },
+          {
+            "side": "review",
+            "code": "not_closed"
+          }
+        ],
+        "manifest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "artifacts": []
+      },
+      "members": {
+        "main": {
+          "side": "main",
+          "run": "main-ticket",
+          "host": "main-host",
+          "project": "joint",
+          "status": "reserved",
+          "ready": null,
+          "closed": null,
+          "cleanup": null,
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": {
+            "cores": 2,
+            "memory": 1024,
+            "scratch": 2048
+          },
+          "capacityReturned": false
+        },
+        "review": {
+          "side": "review",
+          "run": "review-ticket-1",
+          "host": "review-host",
+          "project": "joint",
+          "status": "reserved",
+          "ready": null,
+          "closed": null,
+          "cleanup": null,
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": {
+            "cores": 1,
+            "memory": 512,
+            "scratch": 1024
+          },
+          "capacityReturned": false
+        }
+      },
+      "result": null,
+      "settled": null,
+      "at": 1796346480000
+    },
+    "waitMainReady": {
+      "pair": "joint-pair",
+      "phase": "coordination",
+      "signal": "wait",
+      "created": 1796346420000,
+      "by": "duty",
+      "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+      "started": null,
+      "coordination": {
+        "value": "wait",
+        "reasons": [],
+        "waitingFor": [
+          {
+            "side": "review",
+            "reason": "awaiting_arrival",
+            "arrival": 1796346840000
+          }
+        ],
+        "readyCount": 1,
+        "members": [
+          {
+            "side": "main",
+            "run": "main-ticket",
+            "start": 1796346600000,
+            "end": 1796349000000,
+            "ready": {
+              "at": 1796346600000,
+              "by": "main-op"
+            }
+          },
+          {
+            "side": "review",
+            "run": "review-ticket-1",
+            "start": 1796346840000,
+            "end": 1796348640000,
+            "ready": null
+          }
+        ]
+      },
+      "release": {
+        "eligible": false,
+        "status": "blocked",
+        "blockers": [
+          {
+            "side": "main",
+            "code": "not_closed"
+          },
+          {
+            "side": "review",
+            "code": "not_closed"
+          }
+        ],
+        "manifest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "artifacts": []
+      },
+      "members": {
+        "main": {
+          "side": "main",
+          "run": "main-ticket",
+          "host": "main-host",
+          "project": "joint",
+          "status": "reserved",
+          "ready": {
+            "at": 1796346600000,
+            "by": "main-op",
+            "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+          },
+          "closed": null,
+          "cleanup": null,
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": {
+            "cores": 2,
+            "memory": 1024,
+            "scratch": 2048
+          },
+          "capacityReturned": false
+        },
+        "review": {
+          "side": "review",
+          "run": "review-ticket-1",
+          "host": "review-host",
+          "project": "joint",
+          "status": "reserved",
+          "ready": null,
+          "closed": null,
+          "cleanup": null,
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": {
+            "cores": 1,
+            "memory": 512,
+            "scratch": 1024
+          },
+          "capacityReturned": false
+        }
+      },
+      "result": null,
+      "settled": null,
+      "at": 1796346660000
+    },
+    "rebook": {
+      "pair": "joint-pair",
+      "phase": "coordination",
+      "signal": "rebook",
+      "created": 1796346420000,
+      "by": "duty",
+      "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+      "started": null,
+      "coordination": {
+        "value": "rebook",
+        "reasons": [
+          {
+            "side": "review",
+            "code": "ticket_cancelled",
+            "reason": "现场核验未通过：运行镜像摘要与获准复核镜像不符，注销该票并改约"
+          }
+        ],
+        "waitingFor": [],
+        "members": [
+          {
+            "side": "main",
+            "run": "main-ticket",
+            "start": 1796346600000,
+            "end": 1796349000000,
+            "ready": {
+              "at": 1796346600000,
+              "by": "main-op"
+            }
+          },
+          {
+            "side": "review",
+            "run": "review-ticket-1",
+            "start": 1796346840000,
+            "end": 1796348640000,
+            "ready": null
+          }
+        ]
+      },
+      "release": {
+        "eligible": false,
+        "status": "blocked",
+        "blockers": [
+          {
+            "side": "main",
+            "code": "not_closed"
+          },
+          {
+            "side": "review",
+            "code": "not_closed"
+          }
+        ],
+        "manifest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "artifacts": []
+      },
+      "members": {
+        "main": {
+          "side": "main",
+          "run": "main-ticket",
+          "host": "main-host",
+          "project": "joint",
+          "status": "reserved",
+          "ready": {
+            "at": 1796346600000,
+            "by": "main-op",
+            "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+          },
+          "closed": null,
+          "cleanup": null,
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": {
+            "cores": 2,
+            "memory": 1024,
+            "scratch": 2048
+          },
+          "capacityReturned": false
+        },
+        "review": {
+          "side": "review",
+          "run": "review-ticket-1",
+          "host": "review-host",
+          "project": "joint",
+          "status": "cancelled",
+          "ready": null,
+          "closed": null,
+          "cleanup": null,
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": null,
+          "capacityReturned": false
+        }
+      },
+      "result": null,
+      "settled": null,
+      "at": 1796346960000
+    },
+    "waitRebooked": {
+      "pair": "joint-pair",
+      "phase": "coordination",
+      "signal": "wait",
+      "created": 1796346420000,
+      "by": "duty",
+      "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+      "started": null,
+      "coordination": {
+        "value": "wait",
+        "reasons": [],
+        "waitingFor": [
+          {
+            "side": "review",
+            "reason": "awaiting_arrival",
+            "arrival": 1796347200000
+          }
+        ],
+        "readyCount": 1,
+        "members": [
+          {
+            "side": "main",
+            "run": "main-ticket",
+            "start": 1796346600000,
+            "end": 1796349000000,
+            "ready": {
+              "at": 1796346600000,
+              "by": "main-op"
+            }
+          },
+          {
+            "side": "review",
+            "run": "review-ticket-2",
+            "start": 1796347200000,
+            "end": 1796349000000,
+            "ready": null
+          }
+        ]
+      },
+      "release": {
+        "eligible": false,
+        "status": "blocked",
+        "blockers": [
+          {
+            "side": "main",
+            "code": "not_closed"
+          },
+          {
+            "side": "review",
+            "code": "not_closed"
+          }
+        ],
+        "manifest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "artifacts": []
+      },
+      "members": {
+        "main": {
+          "side": "main",
+          "run": "main-ticket",
+          "host": "main-host",
+          "project": "joint",
+          "status": "reserved",
+          "ready": {
+            "at": 1796346600000,
+            "by": "main-op",
+            "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+          },
+          "closed": null,
+          "cleanup": null,
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": {
+            "cores": 2,
+            "memory": 1024,
+            "scratch": 2048
+          },
+          "capacityReturned": false
+        },
+        "review": {
+          "side": "review",
+          "run": "review-ticket-2",
+          "host": "review-host",
+          "project": "joint",
+          "status": "reserved",
+          "ready": null,
+          "closed": null,
+          "cleanup": null,
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": {
+            "cores": 1,
+            "memory": 512,
+            "scratch": 1024
+          },
+          "capacityReturned": false
+        }
+      },
+      "result": null,
+      "settled": null,
+      "at": 1796347140000
+    },
+    "startSignal": {
+      "pair": "joint-pair",
+      "phase": "coordination",
+      "signal": "start",
+      "created": 1796346420000,
+      "by": "duty",
+      "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+      "started": null,
+      "coordination": {
+        "value": "start",
+        "reasons": [],
+        "waitingFor": [],
+        "members": [
+          {
+            "side": "main",
+            "run": "main-ticket",
+            "start": 1796346600000,
+            "end": 1796349000000,
+            "ready": {
+              "at": 1796346600000,
+              "by": "main-op"
+            }
+          },
+          {
+            "side": "review",
+            "run": "review-ticket-2",
+            "start": 1796347200000,
+            "end": 1796349000000,
+            "ready": {
+              "at": 1796347200000,
+              "by": "review-op"
+            }
+          }
+        ]
+      },
+      "release": {
+        "eligible": false,
+        "status": "blocked",
+        "blockers": [
+          {
+            "side": "main",
+            "code": "not_closed"
+          },
+          {
+            "side": "review",
+            "code": "not_closed"
+          }
+        ],
+        "manifest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "artifacts": []
+      },
+      "members": {
+        "main": {
+          "side": "main",
+          "run": "main-ticket",
+          "host": "main-host",
+          "project": "joint",
+          "status": "reserved",
+          "ready": {
+            "at": 1796346600000,
+            "by": "main-op",
+            "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+          },
+          "closed": null,
+          "cleanup": null,
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": {
+            "cores": 2,
+            "memory": 1024,
+            "scratch": 2048
+          },
+          "capacityReturned": false
+        },
+        "review": {
+          "side": "review",
+          "run": "review-ticket-2",
+          "host": "review-host",
+          "project": "joint",
+          "status": "reserved",
+          "ready": {
+            "at": 1796347200000,
+            "by": "review-op",
+            "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+          },
+          "closed": null,
+          "cleanup": null,
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": {
+            "cores": 1,
+            "memory": 512,
+            "scratch": 1024
+          },
+          "capacityReturned": false
+        }
+      },
+      "result": null,
+      "settled": null,
+      "at": 1796347260000
+    },
+    "reviewTrace": {
+      "run": "review-ticket-2",
+      "pair": "joint-pair",
+      "timeline": [
+        {
+          "kind": "proposal",
+          "at": 1796346120000,
+          "actor": "joint-author",
+          "proof": "22e2f55cc02b78f0a126b119bfbe55dadb27f6dda3e86520d35141d9a58ad7b8"
+        },
+        {
+          "kind": "approval",
+          "at": 1796346240000,
+          "actor": "joint-reviewer",
+          "until": 1796356800000,
+          "proof": "22e2f55cc02b78f0a126b119bfbe55dadb27f6dda3e86520d35141d9a58ad7b8"
+        },
+        {
+          "kind": "reservation",
+          "at": 1796347020000,
+          "actor": "review-op",
+          "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f",
+          "host": "review-host"
+        },
+        {
+          "kind": "start",
+          "at": 1796347320000,
+          "actor": "duty",
+          "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+        }
+      ],
+      "observations": [
+        {
+          "sequence": 1,
+          "received": 1796347440000,
+          "at": 1796347440000,
+          "evidence": "e6a93efa0c45936b76ee7ca8eb9fc9b9eaf87de8d81786872f35fc84d832fbb2",
+          "verdict": {
+            "missing": [],
+            "reasons": [],
+            "unexpected": []
+          },
+          "actor": "review-obs",
+          "event": "snapshot"
+        },
+        {
+          "sequence": 2,
+          "received": 1796347680000,
+          "at": 1796347680000,
+          "evidence": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1",
+          "verdict": {
+            "missing": [],
+            "reasons": [],
+            "unexpected": []
+          },
+          "actor": "review-obs",
+          "event": "exit"
+        }
+      ],
+      "omitted": 0,
+      "verifiedExit": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1"
+    },
+    "hostReviewPartial": {
+      "host": "review-host",
+      "restricted": null,
+      "capacity": {
+        "cores": 4,
+        "memory": 4096,
+        "scratch": 8192
+      },
+      "totals": {
+        "cores": 0,
+        "memory": 0,
+        "scratch": 0
+      },
+      "rows": []
+    },
+    "hostMainPartial": {
+      "host": "main-host",
+      "restricted": null,
+      "capacity": {
+        "cores": 4,
+        "memory": 4096,
+        "scratch": 8192
+      },
+      "totals": {
+        "cores": 2,
+        "memory": 1024,
+        "scratch": 2048
+      },
+      "rows": [
+        {
+          "id": "main-ticket",
+          "project": "joint",
+          "status": "occupied",
+          "end": 1796349000000
+        }
+      ]
+    },
+    "pairPartial": {
+      "pair": "joint-pair",
+      "phase": "operating",
+      "signal": "blocked",
+      "created": 1796346420000,
+      "by": "duty",
+      "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+      "started": {
+        "at": 1796347320000,
+        "by": "duty",
+        "note": "两侧均按获准约束就绪，宣布联合作业开始"
+      },
+      "coordination": null,
+      "release": {
+        "eligible": false,
+        "status": "blocked",
+        "blockers": [
+          {
+            "side": "main",
+            "code": "not_closed"
+          },
+          {
+            "side": "main",
+            "code": "deviation_open"
+          }
+        ],
+        "manifest": "d6f7a86638b688e5cf2ff8d9b64335f8d2ad87ab3471f883160de85e767c5b3f",
+        "artifacts": [
+          {
+            "side": "review",
+            "run": "review-ticket-2",
+            "id": "review-summary",
+            "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "bytes": 96
+          }
+        ]
+      },
+      "members": {
+        "main": {
+          "side": "main",
+          "run": "main-ticket",
+          "host": "main-host",
+          "project": "joint",
+          "status": "running",
+          "ready": {
+            "at": 1796346600000,
+            "by": "main-op",
+            "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+          },
+          "closed": null,
+          "cleanup": null,
+          "deviations": 1,
+          "reasons": [
+            "profile_changed"
+          ],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": {
+            "cores": 2,
+            "memory": 1024,
+            "scratch": 2048
+          },
+          "capacityReturned": false
+        },
+        "review": {
+          "side": "review",
+          "run": "review-ticket-2",
+          "host": "review-host",
+          "project": "joint",
+          "status": "complete",
+          "ready": {
+            "at": 1796347200000,
+            "by": "review-op",
+            "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+          },
+          "closed": {
+            "at": 1796347860000,
+            "by": "joint-reviewer",
+            "outcome": "complete"
+          },
+          "cleanup": {
+            "at": 1796347800000,
+            "by": "review-keep"
+          },
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": null,
+          "capacityReturned": true
+        }
+      },
+      "result": null,
+      "settled": null,
+      "at": 1796347920000
+    },
+    "mainDeviations": {
+      "run": "main-ticket",
+      "applied": 2,
+      "missing": [],
+      "items": [
+        {
+          "sequence": 2,
+          "evidence": "2e22ef03953fd2fdfc15aba04c6c89ffcc8a923bc1a9aafa47fe942df28ff00c",
+          "at": 1796347560000,
+          "acceptedAt": 1796347560000,
+          "actor": "main-obs",
+          "event": "snapshot",
+          "verdict": {
+            "missing": [],
+            "reasons": [
+              "profile_changed"
+            ],
+            "unexpected": []
+          },
+          "artifacts": 0
+        }
+      ],
+      "next": null
+    },
+    "mainTrace": {
+      "run": "main-ticket",
+      "pair": "joint-pair",
+      "timeline": [
+        {
+          "kind": "proposal",
+          "at": 1796346060000,
+          "actor": "joint-author",
+          "proof": "e74301aab891b05f9a6c6015d09fc57b2c5b4bb0651835143be74ed917d80646"
+        },
+        {
+          "kind": "approval",
+          "at": 1796346180000,
+          "actor": "joint-reviewer",
+          "until": 1796356800000,
+          "proof": "e74301aab891b05f9a6c6015d09fc57b2c5b4bb0651835143be74ed917d80646"
+        },
+        {
+          "kind": "reservation",
+          "at": 1796346300000,
+          "actor": "main-op",
+          "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159",
+          "host": "main-host"
+        },
+        {
+          "kind": "start",
+          "at": 1796347320000,
+          "actor": "duty",
+          "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+        }
+      ],
+      "observations": [
+        {
+          "sequence": 1,
+          "received": 1796347380000,
+          "at": 1796347380000,
+          "evidence": "ac09b7212f792097b37466098dcddc1e2328cc568ecedeca0d22ac98a72cb818",
+          "verdict": {
+            "missing": [],
+            "reasons": [],
+            "unexpected": []
+          },
+          "actor": "main-obs",
+          "event": "snapshot"
+        },
+        {
+          "sequence": 2,
+          "received": 1796347560000,
+          "at": 1796347560000,
+          "evidence": "2e22ef03953fd2fdfc15aba04c6c89ffcc8a923bc1a9aafa47fe942df28ff00c",
+          "verdict": {
+            "missing": [],
+            "reasons": [
+              "profile_changed"
+            ],
+            "unexpected": []
+          },
+          "actor": "main-obs",
+          "event": "snapshot"
+        },
+        {
+          "sequence": 3,
+          "received": 1796348040000,
+          "at": 1796348040000,
+          "evidence": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f",
+          "verdict": {
+            "missing": [],
+            "reasons": [],
+            "unexpected": []
+          },
+          "actor": "main-obs",
+          "event": "exit"
+        }
+      ],
+      "omitted": 0,
+      "verifiedExit": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f"
+    },
+    "hostMainFinal": {
+      "host": "main-host",
+      "restricted": null,
+      "capacity": {
+        "cores": 4,
+        "memory": 4096,
+        "scratch": 8192
+      },
+      "totals": {
+        "cores": 0,
+        "memory": 0,
+        "scratch": 0
+      },
+      "rows": []
+    },
+    "hostReviewFinal": {
+      "host": "review-host",
+      "restricted": null,
+      "capacity": {
+        "cores": 4,
+        "memory": 4096,
+        "scratch": 8192
+      },
+      "totals": {
+        "cores": 0,
+        "memory": 0,
+        "scratch": 0
+      },
+      "rows": []
+    },
+    "pairPending": {
+      "pair": "joint-pair",
+      "phase": "operating",
+      "signal": "blocked",
+      "created": 1796346420000,
+      "by": "duty",
+      "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+      "started": {
+        "at": 1796347320000,
+        "by": "duty",
+        "note": "两侧均按获准约束就绪，宣布联合作业开始"
+      },
+      "coordination": null,
+      "release": {
+        "eligible": false,
+        "status": "blocked",
+        "blockers": [
+          {
+            "side": "main",
+            "code": "side_held"
+          }
+        ],
+        "manifest": "d6f7a86638b688e5cf2ff8d9b64335f8d2ad87ab3471f883160de85e767c5b3f",
+        "artifacts": [
+          {
+            "side": "review",
+            "run": "review-ticket-2",
+            "id": "review-summary",
+            "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "bytes": 96
+          }
+        ]
+      },
+      "members": {
+        "main": {
+          "side": "main",
+          "run": "main-ticket",
+          "host": "main-host",
+          "project": "joint",
+          "status": "held",
+          "ready": {
+            "at": 1796346600000,
+            "by": "main-op",
+            "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+          },
+          "closed": {
+            "at": 1796348400000,
+            "by": "joint-reviewer",
+            "outcome": "held"
+          },
+          "cleanup": {
+            "at": 1796348160000,
+            "by": "main-keep"
+          },
+          "deviations": 1,
+          "reasons": [
+            "profile_changed"
+          ],
+          "case": "main-isolation-case",
+          "caseClosed": true,
+          "hostRestricted": null,
+          "occupied": null,
+          "capacityReturned": true
+        },
+        "review": {
+          "side": "review",
+          "run": "review-ticket-2",
+          "host": "review-host",
+          "project": "joint",
+          "status": "complete",
+          "ready": {
+            "at": 1796347200000,
+            "by": "review-op",
+            "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+          },
+          "closed": {
+            "at": 1796347860000,
+            "by": "joint-reviewer",
+            "outcome": "complete"
+          },
+          "cleanup": {
+            "at": 1796347800000,
+            "by": "review-keep"
+          },
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": null,
+          "capacityReturned": true
+        }
+      },
+      "result": null,
+      "settled": null,
+      "at": 1796348460000
+    },
+    "pairFinal": {
+      "pair": "joint-pair",
+      "phase": "settled",
+      "signal": "held",
+      "created": 1796346420000,
+      "by": "duty",
+      "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+      "started": {
+        "at": 1796347320000,
+        "by": "duty",
+        "note": "两侧均按获准约束就绪，宣布联合作业开始"
+      },
+      "coordination": null,
+      "release": {
+        "eligible": false,
+        "status": "hold",
+        "blockers": [
+          {
+            "side": "main",
+            "code": "side_held"
+          }
+        ],
+        "manifest": "d6f7a86638b688e5cf2ff8d9b64335f8d2ad87ab3471f883160de85e767c5b3f",
+        "artifacts": [
+          {
+            "side": "review",
+            "run": "review-ticket-2",
+            "id": "review-summary",
+            "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "bytes": 96
+          }
+        ]
+      },
+      "members": {
+        "main": {
+          "side": "main",
+          "run": "main-ticket",
+          "host": "main-host",
+          "project": "joint",
+          "status": "held",
+          "ready": {
+            "at": 1796346600000,
+            "by": "main-op",
+            "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+          },
+          "closed": {
+            "at": 1796348400000,
+            "by": "joint-reviewer",
+            "outcome": "held"
+          },
+          "cleanup": {
+            "at": 1796348160000,
+            "by": "main-keep"
+          },
+          "deviations": 1,
+          "reasons": [
+            "profile_changed"
+          ],
+          "case": "main-isolation-case",
+          "caseClosed": true,
+          "hostRestricted": null,
+          "occupied": null,
+          "capacityReturned": true
+        },
+        "review": {
+          "side": "review",
+          "run": "review-ticket-2",
+          "host": "review-host",
+          "project": "joint",
+          "status": "complete",
+          "ready": {
+            "at": 1796347200000,
+            "by": "review-op",
+            "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+          },
+          "closed": {
+            "at": 1796347860000,
+            "by": "joint-reviewer",
+            "outcome": "complete"
+          },
+          "cleanup": {
+            "at": 1796347800000,
+            "by": "review-keep"
+          },
+          "deviations": 0,
+          "reasons": [],
+          "case": null,
+          "caseClosed": false,
+          "hostRestricted": null,
+          "occupied": null,
+          "capacityReturned": true
+        }
+      },
+      "result": {
+        "at": 1796348580000,
+        "by": "joint-reviewer",
+        "decision": "hold",
+        "id": "pair-hold",
+        "manifest": "d6f7a86638b688e5cf2ff8d9b64335f8d2ad87ab3471f883160de85e767c5b3f",
+        "reason": "主侧隔离偏差已立案并留审计，按整组约束阻止联合结果放行",
+        "until": 1796353200000,
+        "withdrawal": null
+      },
+      "settled": {
+        "at": 1796348580000,
+        "by": "joint-reviewer",
+        "decision": "hold"
+      },
+      "at": 1796348700000
+    },
+    "resultReview": {
+      "run": "review-ticket-2",
+      "status": "awaiting_review",
+      "items": [],
+      "pair": "joint-pair",
+      "pairDecision": "hold",
+      "pairSettled": true
+    },
+    "resultMain": {
+      "run": "main-ticket",
+      "status": "audit_only",
+      "items": [],
+      "review": null,
+      "pair": "joint-pair",
+      "pairDecision": "hold",
+      "pairSettled": true
+    },
+    "traceMainFinal": {
+      "run": "main-ticket",
+      "pair": "joint-pair",
+      "timeline": [
+        {
+          "kind": "proposal",
+          "at": 1796346060000,
+          "actor": "joint-author",
+          "proof": "e74301aab891b05f9a6c6015d09fc57b2c5b4bb0651835143be74ed917d80646"
+        },
+        {
+          "kind": "approval",
+          "at": 1796346180000,
+          "actor": "joint-reviewer",
+          "until": 1796356800000,
+          "proof": "e74301aab891b05f9a6c6015d09fc57b2c5b4bb0651835143be74ed917d80646"
+        },
+        {
+          "kind": "reservation",
+          "at": 1796346300000,
+          "actor": "main-op",
+          "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159",
+          "host": "main-host"
+        },
+        {
+          "kind": "start",
+          "at": 1796347320000,
+          "actor": "duty",
+          "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+        },
+        {
+          "kind": "cleanup",
+          "at": 1796348160000,
+          "actor": "main-keep",
+          "observed": 1796348160000,
+          "exit": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f"
+        },
+        {
+          "kind": "case_open",
+          "at": 1796348220000,
+          "actor": "joint-reviewer",
+          "id": "main-isolation-case",
+          "evidence": [
+            "2e22ef03953fd2fdfc15aba04c6c89ffcc8a923bc1a9aafa47fe942df28ff00c"
+          ]
+        },
+        {
+          "kind": "case_closed",
+          "at": 1796348340000,
+          "actor": "joint-reviewer",
+          "id": "main-isolation-case",
+          "evidence": [
+            "2e22ef03953fd2fdfc15aba04c6c89ffcc8a923bc1a9aafa47fe942df28ff00c"
+          ],
+          "released": false
+        },
+        {
+          "kind": "closed",
+          "at": 1796348400000,
+          "actor": "joint-reviewer",
+          "outcome": "held",
+          "exit": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f"
+        }
+      ],
+      "observations": [
+        {
+          "sequence": 1,
+          "received": 1796347380000,
+          "at": 1796347380000,
+          "evidence": "ac09b7212f792097b37466098dcddc1e2328cc568ecedeca0d22ac98a72cb818",
+          "verdict": {
+            "missing": [],
+            "reasons": [],
+            "unexpected": []
+          },
+          "actor": "main-obs",
+          "event": "snapshot"
+        },
+        {
+          "sequence": 2,
+          "received": 1796347560000,
+          "at": 1796347560000,
+          "evidence": "2e22ef03953fd2fdfc15aba04c6c89ffcc8a923bc1a9aafa47fe942df28ff00c",
+          "verdict": {
+            "missing": [],
+            "reasons": [
+              "profile_changed"
+            ],
+            "unexpected": []
+          },
+          "actor": "main-obs",
+          "event": "snapshot"
+        },
+        {
+          "sequence": 3,
+          "received": 1796348040000,
+          "at": 1796348040000,
+          "evidence": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f",
+          "verdict": {
+            "missing": [],
+            "reasons": [],
+            "unexpected": []
+          },
+          "actor": "main-obs",
+          "event": "exit"
+        }
+      ],
+      "omitted": 0,
+      "verifiedExit": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f"
+    },
+    "traceReviewFinal": {
+      "run": "review-ticket-2",
+      "pair": "joint-pair",
+      "timeline": [
+        {
+          "kind": "proposal",
+          "at": 1796346120000,
+          "actor": "joint-author",
+          "proof": "22e2f55cc02b78f0a126b119bfbe55dadb27f6dda3e86520d35141d9a58ad7b8"
+        },
+        {
+          "kind": "approval",
+          "at": 1796346240000,
+          "actor": "joint-reviewer",
+          "until": 1796356800000,
+          "proof": "22e2f55cc02b78f0a126b119bfbe55dadb27f6dda3e86520d35141d9a58ad7b8"
+        },
+        {
+          "kind": "reservation",
+          "at": 1796347020000,
+          "actor": "review-op",
+          "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f",
+          "host": "review-host"
+        },
+        {
+          "kind": "start",
+          "at": 1796347320000,
+          "actor": "duty",
+          "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+        },
+        {
+          "kind": "cleanup",
+          "at": 1796347800000,
+          "actor": "review-keep",
+          "observed": 1796347800000,
+          "exit": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1"
+        },
+        {
+          "kind": "closed",
+          "at": 1796347860000,
+          "actor": "joint-reviewer",
+          "outcome": "complete",
+          "exit": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1"
+        }
+      ],
+      "observations": [
+        {
+          "sequence": 1,
+          "received": 1796347440000,
+          "at": 1796347440000,
+          "evidence": "e6a93efa0c45936b76ee7ca8eb9fc9b9eaf87de8d81786872f35fc84d832fbb2",
+          "verdict": {
+            "missing": [],
+            "reasons": [],
+            "unexpected": []
+          },
+          "actor": "review-obs",
+          "event": "snapshot"
+        },
+        {
+          "sequence": 2,
+          "received": 1796347680000,
+          "at": 1796347680000,
+          "evidence": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1",
+          "verdict": {
+            "missing": [],
+            "reasons": [],
+            "unexpected": []
+          },
+          "actor": "review-obs",
+          "event": "exit"
+        }
+      ],
+      "omitted": 0,
+      "verifiedExit": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1"
+    }
+  },
+  "events": [
+    {
+      "step": 1,
+      "op": "init",
+      "request": "q02-init",
+      "actor": "auditor",
+      "tick": 0,
+      "exit": 0,
+      "result": {
+        "status": "initialized",
+        "site": "paired-regional-lab"
+      }
+    },
+    {
+      "step": 2,
+      "op": "propose",
+      "request": "jmain",
+      "actor": "joint-author",
+      "tick": 1,
+      "exit": 0,
+      "result": {
+        "id": "jmain",
+        "fingerprint": "e74301aab891b05f9a6c6015d09fc57b2c5b4bb0651835143be74ed917d80646",
+        "status": "proposed"
+      }
+    },
+    {
+      "step": 3,
+      "op": "propose",
+      "request": "jreview",
+      "actor": "joint-author",
+      "tick": 2,
+      "exit": 0,
+      "result": {
+        "id": "jreview",
+        "fingerprint": "22e2f55cc02b78f0a126b119bfbe55dadb27f6dda3e86520d35141d9a58ad7b8",
+        "status": "proposed"
+      }
+    },
+    {
+      "step": 4,
+      "op": "decide",
+      "request": "jmain-approve",
+      "actor": "joint-reviewer",
+      "tick": 3,
+      "exit": 0,
+      "result": {
+        "id": "jmain",
+        "status": "approve",
+        "until": 1796356800000
+      }
+    },
+    {
+      "step": 5,
+      "op": "decide",
+      "request": "jreview-approve",
+      "actor": "joint-reviewer",
+      "tick": 4,
+      "exit": 0,
+      "result": {
+        "id": "jreview",
+        "status": "approve",
+        "until": 1796356800000
+      }
+    },
+    {
+      "step": 6,
+      "op": "reserve",
+      "request": "main-ticket",
+      "actor": "main-op",
+      "tick": 5,
+      "exit": 0,
+      "result": {
+        "id": "main-ticket",
+        "start": 1796346600000,
+        "end": 1796349000000,
+        "profile": {
+          "version": 1,
+          "run": "main-ticket",
+          "plan": "jmain",
+          "image": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "host": "main-host",
+          "network": "none",
+          "privileges": "restricted",
+          "scratch": "ephemeral",
+          "resources": {
+            "cores": 2,
+            "memory": 1024,
+            "scratch": 2048
+          },
+          "inputs": [
+            {
+              "id": "original-sample",
+              "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "readOnly": true
+            }
+          ],
+          "output": [
+            "main-result"
+          ],
+          "resultClass": "sealed"
+        },
+        "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+      }
+    },
+    {
+      "step": 7,
+      "op": "reserve",
+      "request": "review-ticket-1",
+      "actor": "review-op",
+      "tick": 6,
+      "exit": 0,
+      "result": {
+        "id": "review-ticket-1",
+        "start": 1796346840000,
+        "end": 1796348640000,
+        "profile": {
+          "version": 1,
+          "run": "review-ticket-1",
+          "plan": "jreview",
+          "image": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "host": "review-host",
+          "network": "none",
+          "privileges": "restricted",
+          "scratch": "ephemeral",
+          "resources": {
+            "cores": 1,
+            "memory": 512,
+            "scratch": 1024
+          },
+          "inputs": [
+            {
+              "id": "review-pack",
+              "digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "readOnly": true
+            }
+          ],
+          "output": [
+            "review-summary"
+          ],
+          "resultClass": "summary"
+        },
+        "proof": "9e0290eaeeeaf517354a8f3266bcfaaf56f75da4abebd96fc3c6294db8a28123"
+      }
+    },
+    {
+      "step": 8,
+      "op": "pair",
+      "request": "joint-pair",
+      "actor": "duty",
+      "tick": 7,
+      "exit": 0,
+      "result": {
+        "id": "joint-pair",
+        "status": "formed",
+        "members": [
+          {
+            "side": "main",
+            "run": "main-ticket",
+            "host": "main-host"
+          },
+          {
+            "side": "review",
+            "run": "review-ticket-1",
+            "host": "review-host"
+          }
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "op": "query:pair",
+      "actor": "duty",
+      "tick": 8,
+      "exit": 0,
+      "input": {
+        "pair": "joint-pair"
+      },
+      "output": {
+        "pair": "joint-pair",
+        "phase": "coordination",
+        "signal": "wait",
+        "created": 1796346420000,
+        "by": "duty",
+        "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+        "started": null,
+        "coordination": {
+          "value": "wait",
+          "reasons": [],
+          "waitingFor": [
+            {
+              "side": "main",
+              "reason": "awaiting_arrival",
+              "arrival": 1796346600000
+            },
+            {
+              "side": "review",
+              "reason": "awaiting_arrival",
+              "arrival": 1796346840000
+            }
+          ],
+          "readyCount": 0,
+          "members": [
+            {
+              "side": "main",
+              "run": "main-ticket",
+              "start": 1796346600000,
+              "end": 1796349000000,
+              "ready": null
+            },
+            {
+              "side": "review",
+              "run": "review-ticket-1",
+              "start": 1796346840000,
+              "end": 1796348640000,
+              "ready": null
+            }
+          ]
+        },
+        "release": {
+          "eligible": false,
+          "status": "blocked",
+          "blockers": [
+            {
+              "side": "main",
+              "code": "not_closed"
+            },
+            {
+              "side": "review",
+              "code": "not_closed"
+            }
+          ],
+          "manifest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "artifacts": []
+        },
+        "members": {
+          "main": {
+            "side": "main",
+            "run": "main-ticket",
+            "host": "main-host",
+            "project": "joint",
+            "status": "reserved",
+            "ready": null,
+            "closed": null,
+            "cleanup": null,
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": {
+              "cores": 2,
+              "memory": 1024,
+              "scratch": 2048
+            },
+            "capacityReturned": false
+          },
+          "review": {
+            "side": "review",
+            "run": "review-ticket-1",
+            "host": "review-host",
+            "project": "joint",
+            "status": "reserved",
+            "ready": null,
+            "closed": null,
+            "cleanup": null,
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": {
+              "cores": 1,
+              "memory": 512,
+              "scratch": 1024
+            },
+            "capacityReturned": false
+          }
+        },
+        "result": null,
+        "settled": null,
+        "at": 1796346480000
+      }
+    },
+    {
+      "step": 10,
+      "op": "pair-ready",
+      "request": "main-ready",
+      "actor": "main-op",
+      "tick": 10,
+      "exit": 0,
+      "result": {
+        "pair": "joint-pair",
+        "side": "main",
+        "run": "main-ticket",
+        "status": "waiting",
+        "readyAt": 1796346600000,
+        "bothReady": false
+      }
+    },
+    {
+      "step": 11,
+      "op": "query:pair",
+      "actor": "duty",
+      "tick": 11,
+      "exit": 0,
+      "input": {
+        "pair": "joint-pair"
+      },
+      "output": {
+        "pair": "joint-pair",
+        "phase": "coordination",
+        "signal": "wait",
+        "created": 1796346420000,
+        "by": "duty",
+        "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+        "started": null,
+        "coordination": {
+          "value": "wait",
+          "reasons": [],
+          "waitingFor": [
+            {
+              "side": "review",
+              "reason": "awaiting_arrival",
+              "arrival": 1796346840000
+            }
+          ],
+          "readyCount": 1,
+          "members": [
+            {
+              "side": "main",
+              "run": "main-ticket",
+              "start": 1796346600000,
+              "end": 1796349000000,
+              "ready": {
+                "at": 1796346600000,
+                "by": "main-op"
+              }
+            },
+            {
+              "side": "review",
+              "run": "review-ticket-1",
+              "start": 1796346840000,
+              "end": 1796348640000,
+              "ready": null
+            }
+          ]
+        },
+        "release": {
+          "eligible": false,
+          "status": "blocked",
+          "blockers": [
+            {
+              "side": "main",
+              "code": "not_closed"
+            },
+            {
+              "side": "review",
+              "code": "not_closed"
+            }
+          ],
+          "manifest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "artifacts": []
+        },
+        "members": {
+          "main": {
+            "side": "main",
+            "run": "main-ticket",
+            "host": "main-host",
+            "project": "joint",
+            "status": "reserved",
+            "ready": {
+              "at": 1796346600000,
+              "by": "main-op",
+              "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+            },
+            "closed": null,
+            "cleanup": null,
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": {
+              "cores": 2,
+              "memory": 1024,
+              "scratch": 2048
+            },
+            "capacityReturned": false
+          },
+          "review": {
+            "side": "review",
+            "run": "review-ticket-1",
+            "host": "review-host",
+            "project": "joint",
+            "status": "reserved",
+            "ready": null,
+            "closed": null,
+            "cleanup": null,
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": {
+              "cores": 1,
+              "memory": 512,
+              "scratch": 1024
+            },
+            "capacityReturned": false
+          }
+        },
+        "result": null,
+        "settled": null,
+        "at": 1796346660000
+      }
+    },
+    {
+      "step": 12,
+      "op": "pair-ready",
+      "request": "review1-ready-bad",
+      "actor": "review-op",
+      "tick": 14,
+      "exit": 1,
+      "expectedCode": "profile_mismatch",
+      "error": {
+        "code": "profile_mismatch",
+        "message": "现场约束与批准工作区方案不一致"
+      }
+    },
+    {
+      "step": 13,
+      "op": "cancel",
+      "request": "review1-cancel",
+      "actor": "review-op",
+      "tick": 15,
+      "exit": 0,
+      "result": {
+        "id": "review-ticket-1",
+        "status": "cancelled"
+      }
+    },
+    {
+      "step": 14,
+      "op": "query:pair",
+      "actor": "duty",
+      "tick": 16,
+      "exit": 0,
+      "input": {
+        "pair": "joint-pair"
+      },
+      "output": {
+        "pair": "joint-pair",
+        "phase": "coordination",
+        "signal": "rebook",
+        "created": 1796346420000,
+        "by": "duty",
+        "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+        "started": null,
+        "coordination": {
+          "value": "rebook",
+          "reasons": [
+            {
+              "side": "review",
+              "code": "ticket_cancelled",
+              "reason": "现场核验未通过：运行镜像摘要与获准复核镜像不符，注销该票并改约"
+            }
+          ],
+          "waitingFor": [],
+          "members": [
+            {
+              "side": "main",
+              "run": "main-ticket",
+              "start": 1796346600000,
+              "end": 1796349000000,
+              "ready": {
+                "at": 1796346600000,
+                "by": "main-op"
+              }
+            },
+            {
+              "side": "review",
+              "run": "review-ticket-1",
+              "start": 1796346840000,
+              "end": 1796348640000,
+              "ready": null
+            }
+          ]
+        },
+        "release": {
+          "eligible": false,
+          "status": "blocked",
+          "blockers": [
+            {
+              "side": "main",
+              "code": "not_closed"
+            },
+            {
+              "side": "review",
+              "code": "not_closed"
+            }
+          ],
+          "manifest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "artifacts": []
+        },
+        "members": {
+          "main": {
+            "side": "main",
+            "run": "main-ticket",
+            "host": "main-host",
+            "project": "joint",
+            "status": "reserved",
+            "ready": {
+              "at": 1796346600000,
+              "by": "main-op",
+              "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+            },
+            "closed": null,
+            "cleanup": null,
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": {
+              "cores": 2,
+              "memory": 1024,
+              "scratch": 2048
+            },
+            "capacityReturned": false
+          },
+          "review": {
+            "side": "review",
+            "run": "review-ticket-1",
+            "host": "review-host",
+            "project": "joint",
+            "status": "cancelled",
+            "ready": null,
+            "closed": null,
+            "cleanup": null,
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": null,
+            "capacityReturned": false
+          }
+        },
+        "result": null,
+        "settled": null,
+        "at": 1796346960000
+      }
+    },
+    {
+      "step": 15,
+      "op": "reserve",
+      "request": "review-ticket-2",
+      "actor": "review-op",
+      "tick": 17,
+      "exit": 0,
+      "result": {
+        "id": "review-ticket-2",
+        "start": 1796347200000,
+        "end": 1796349000000,
+        "profile": {
+          "version": 1,
+          "run": "review-ticket-2",
+          "plan": "jreview",
+          "image": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "host": "review-host",
+          "network": "none",
+          "privileges": "restricted",
+          "scratch": "ephemeral",
+          "resources": {
+            "cores": 1,
+            "memory": 512,
+            "scratch": 1024
+          },
+          "inputs": [
+            {
+              "id": "review-pack",
+              "digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "readOnly": true
+            }
+          ],
+          "output": [
+            "review-summary"
+          ],
+          "resultClass": "summary"
+        },
+        "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+      }
+    },
+    {
+      "step": 16,
+      "op": "pair-replace",
+      "request": "pair-rebind-review",
+      "actor": "duty",
+      "tick": 18,
+      "exit": 0,
+      "result": {
+        "pair": "joint-pair",
+        "side": "review",
+        "run": "review-ticket-2",
+        "previous": "review-ticket-1",
+        "status": "rebound"
+      }
+    },
+    {
+      "step": 17,
+      "op": "query:pair",
+      "actor": "duty",
+      "tick": 19,
+      "exit": 0,
+      "input": {
+        "pair": "joint-pair"
+      },
+      "output": {
+        "pair": "joint-pair",
+        "phase": "coordination",
+        "signal": "wait",
+        "created": 1796346420000,
+        "by": "duty",
+        "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+        "started": null,
+        "coordination": {
+          "value": "wait",
+          "reasons": [],
+          "waitingFor": [
+            {
+              "side": "review",
+              "reason": "awaiting_arrival",
+              "arrival": 1796347200000
+            }
+          ],
+          "readyCount": 1,
+          "members": [
+            {
+              "side": "main",
+              "run": "main-ticket",
+              "start": 1796346600000,
+              "end": 1796349000000,
+              "ready": {
+                "at": 1796346600000,
+                "by": "main-op"
+              }
+            },
+            {
+              "side": "review",
+              "run": "review-ticket-2",
+              "start": 1796347200000,
+              "end": 1796349000000,
+              "ready": null
+            }
+          ]
+        },
+        "release": {
+          "eligible": false,
+          "status": "blocked",
+          "blockers": [
+            {
+              "side": "main",
+              "code": "not_closed"
+            },
+            {
+              "side": "review",
+              "code": "not_closed"
+            }
+          ],
+          "manifest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "artifacts": []
+        },
+        "members": {
+          "main": {
+            "side": "main",
+            "run": "main-ticket",
+            "host": "main-host",
+            "project": "joint",
+            "status": "reserved",
+            "ready": {
+              "at": 1796346600000,
+              "by": "main-op",
+              "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+            },
+            "closed": null,
+            "cleanup": null,
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": {
+              "cores": 2,
+              "memory": 1024,
+              "scratch": 2048
+            },
+            "capacityReturned": false
+          },
+          "review": {
+            "side": "review",
+            "run": "review-ticket-2",
+            "host": "review-host",
+            "project": "joint",
+            "status": "reserved",
+            "ready": null,
+            "closed": null,
+            "cleanup": null,
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": {
+              "cores": 1,
+              "memory": 512,
+              "scratch": 1024
+            },
+            "capacityReturned": false
+          }
+        },
+        "result": null,
+        "settled": null,
+        "at": 1796347140000
+      }
+    },
+    {
+      "step": 18,
+      "op": "pair-ready",
+      "request": "review2-ready",
+      "actor": "review-op",
+      "tick": 20,
+      "exit": 0,
+      "result": {
+        "pair": "joint-pair",
+        "side": "review",
+        "run": "review-ticket-2",
+        "status": "ready",
+        "readyAt": 1796347200000,
+        "bothReady": true
+      }
+    },
+    {
+      "step": 19,
+      "op": "query:pair",
+      "actor": "duty",
+      "tick": 21,
+      "exit": 0,
+      "input": {
+        "pair": "joint-pair"
+      },
+      "output": {
+        "pair": "joint-pair",
+        "phase": "coordination",
+        "signal": "start",
+        "created": 1796346420000,
+        "by": "duty",
+        "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+        "started": null,
+        "coordination": {
+          "value": "start",
+          "reasons": [],
+          "waitingFor": [],
+          "members": [
+            {
+              "side": "main",
+              "run": "main-ticket",
+              "start": 1796346600000,
+              "end": 1796349000000,
+              "ready": {
+                "at": 1796346600000,
+                "by": "main-op"
+              }
+            },
+            {
+              "side": "review",
+              "run": "review-ticket-2",
+              "start": 1796347200000,
+              "end": 1796349000000,
+              "ready": {
+                "at": 1796347200000,
+                "by": "review-op"
+              }
+            }
+          ]
+        },
+        "release": {
+          "eligible": false,
+          "status": "blocked",
+          "blockers": [
+            {
+              "side": "main",
+              "code": "not_closed"
+            },
+            {
+              "side": "review",
+              "code": "not_closed"
+            }
+          ],
+          "manifest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "artifacts": []
+        },
+        "members": {
+          "main": {
+            "side": "main",
+            "run": "main-ticket",
+            "host": "main-host",
+            "project": "joint",
+            "status": "reserved",
+            "ready": {
+              "at": 1796346600000,
+              "by": "main-op",
+              "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+            },
+            "closed": null,
+            "cleanup": null,
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": {
+              "cores": 2,
+              "memory": 1024,
+              "scratch": 2048
+            },
+            "capacityReturned": false
+          },
+          "review": {
+            "side": "review",
+            "run": "review-ticket-2",
+            "host": "review-host",
+            "project": "joint",
+            "status": "reserved",
+            "ready": {
+              "at": 1796347200000,
+              "by": "review-op",
+              "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+            },
+            "closed": null,
+            "cleanup": null,
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": {
+              "cores": 1,
+              "memory": 512,
+              "scratch": 1024
+            },
+            "capacityReturned": false
+          }
+        },
+        "result": null,
+        "settled": null,
+        "at": 1796347260000
+      }
+    },
+    {
+      "step": 20,
+      "op": "start",
+      "request": "main-standalone-bypass",
+      "actor": "main-op",
+      "tick": 21,
+      "exit": 1,
+      "expectedCode": "pair_gated",
+      "error": {
+        "code": "pair_gated",
+        "message": "该工作区属于成对联合任务，两侧就绪前须由 pair-start 统一宣布启动"
+      }
+    },
+    {
+      "step": 21,
+      "op": "pair-start",
+      "request": "pair-start-go",
+      "actor": "duty",
+      "tick": 22,
+      "exit": 0,
+      "result": {
+        "id": "joint-pair",
+        "status": "running",
+        "started": 1796347320000,
+        "members": [
+          {
+            "side": "main",
+            "run": "main-ticket",
+            "started": 1796347320000
+          },
+          {
+            "side": "review",
+            "run": "review-ticket-2",
+            "started": 1796347320000
+          }
+        ]
+      }
+    },
+    {
+      "step": 22,
+      "op": "observe",
+      "request": "m-obs-1",
+      "actor": "main-obs",
+      "tick": 23,
+      "exit": 0,
+      "result": {
+        "run": "main-ticket",
+        "status": "applied",
+        "through": 1,
+        "added": [
+          {
+            "sequence": 1,
+            "reasons": [],
+            "missing": [],
+            "unexpected": []
+          }
+        ]
+      }
+    },
+    {
+      "step": 23,
+      "op": "observe",
+      "request": "r-obs-1",
+      "actor": "review-obs",
+      "tick": 24,
+      "exit": 0,
+      "result": {
+        "run": "review-ticket-2",
+        "status": "applied",
+        "through": 1,
+        "added": [
+          {
+            "sequence": 1,
+            "reasons": [],
+            "missing": [],
+            "unexpected": []
+          }
+        ]
+      }
+    },
+    {
+      "step": 24,
+      "op": "observe",
+      "request": "m-obs-2-drift",
+      "actor": "main-obs",
+      "tick": 26,
+      "exit": 0,
+      "result": {
+        "run": "main-ticket",
+        "status": "applied",
+        "through": 2,
+        "added": [
+          {
+            "sequence": 2,
+            "reasons": [
+              "profile_changed"
+            ],
+            "missing": [],
+            "unexpected": []
+          }
+        ]
+      }
+    },
+    {
+      "step": 25,
+      "op": "observe",
+      "request": "r-exit-2",
+      "actor": "review-obs",
+      "tick": 28,
+      "exit": 0,
+      "result": {
+        "run": "review-ticket-2",
+        "status": "applied",
+        "through": 2,
+        "added": [
+          {
+            "sequence": 2,
+            "reasons": [],
+            "missing": [],
+            "unexpected": []
+          }
+        ]
+      }
+    },
+    {
+      "step": 26,
+      "op": "query:trace",
+      "actor": "auditor",
+      "tick": 29,
+      "exit": 0,
+      "input": {
+        "run": "review-ticket-2"
+      },
+      "output": {
+        "run": "review-ticket-2",
+        "pair": "joint-pair",
+        "timeline": [
+          {
+            "kind": "proposal",
+            "at": 1796346120000,
+            "actor": "joint-author",
+            "proof": "22e2f55cc02b78f0a126b119bfbe55dadb27f6dda3e86520d35141d9a58ad7b8"
+          },
+          {
+            "kind": "approval",
+            "at": 1796346240000,
+            "actor": "joint-reviewer",
+            "until": 1796356800000,
+            "proof": "22e2f55cc02b78f0a126b119bfbe55dadb27f6dda3e86520d35141d9a58ad7b8"
+          },
+          {
+            "kind": "reservation",
+            "at": 1796347020000,
+            "actor": "review-op",
+            "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f",
+            "host": "review-host"
+          },
+          {
+            "kind": "start",
+            "at": 1796347320000,
+            "actor": "duty",
+            "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+          }
+        ],
+        "observations": [
+          {
+            "sequence": 1,
+            "received": 1796347440000,
+            "at": 1796347440000,
+            "evidence": "e6a93efa0c45936b76ee7ca8eb9fc9b9eaf87de8d81786872f35fc84d832fbb2",
+            "verdict": {
+              "missing": [],
+              "reasons": [],
+              "unexpected": []
+            },
+            "actor": "review-obs",
+            "event": "snapshot"
+          },
+          {
+            "sequence": 2,
+            "received": 1796347680000,
+            "at": 1796347680000,
+            "evidence": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1",
+            "verdict": {
+              "missing": [],
+              "reasons": [],
+              "unexpected": []
+            },
+            "actor": "review-obs",
+            "event": "exit"
+          }
+        ],
+        "omitted": 0,
+        "verifiedExit": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1"
+      }
+    },
+    {
+      "step": 27,
+      "op": "cleanup",
+      "request": "r-clean",
+      "actor": "review-keep",
+      "tick": 30,
+      "exit": 0,
+      "result": {
+        "run": "review-ticket-2",
+        "status": "cleaned",
+        "exit": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1"
+      }
+    },
+    {
+      "step": 28,
+      "op": "close",
+      "request": "r-close",
+      "actor": "joint-reviewer",
+      "tick": 31,
+      "exit": 0,
+      "result": {
+        "run": "review-ticket-2",
+        "status": "complete",
+        "artifacts": [
+          {
+            "bytes": 96,
+            "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "id": "review-summary"
+          }
+        ]
+      }
+    },
+    {
+      "step": 29,
+      "op": "query:host",
+      "actor": "auditor",
+      "tick": 32,
+      "exit": 0,
+      "input": {
+        "host": "review-host"
+      },
+      "output": {
+        "host": "review-host",
+        "restricted": null,
+        "capacity": {
+          "cores": 4,
+          "memory": 4096,
+          "scratch": 8192
+        },
+        "totals": {
+          "cores": 0,
+          "memory": 0,
+          "scratch": 0
+        },
+        "rows": []
+      }
+    },
+    {
+      "step": 30,
+      "op": "query:host",
+      "actor": "auditor",
+      "tick": 32,
+      "exit": 0,
+      "input": {
+        "host": "main-host"
+      },
+      "output": {
+        "host": "main-host",
+        "restricted": null,
+        "capacity": {
+          "cores": 4,
+          "memory": 4096,
+          "scratch": 8192
+        },
+        "totals": {
+          "cores": 2,
+          "memory": 1024,
+          "scratch": 2048
+        },
+        "rows": [
+          {
+            "id": "main-ticket",
+            "project": "joint",
+            "status": "occupied",
+            "end": 1796349000000
+          }
+        ]
+      }
+    },
+    {
+      "step": 31,
+      "op": "query:pair",
+      "actor": "auditor",
+      "tick": 32,
+      "exit": 0,
+      "input": {
+        "pair": "joint-pair"
+      },
+      "output": {
+        "pair": "joint-pair",
+        "phase": "operating",
+        "signal": "blocked",
+        "created": 1796346420000,
+        "by": "duty",
+        "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+        "started": {
+          "at": 1796347320000,
+          "by": "duty",
+          "note": "两侧均按获准约束就绪，宣布联合作业开始"
+        },
+        "coordination": null,
+        "release": {
+          "eligible": false,
+          "status": "blocked",
+          "blockers": [
+            {
+              "side": "main",
+              "code": "not_closed"
+            },
+            {
+              "side": "main",
+              "code": "deviation_open"
+            }
+          ],
+          "manifest": "d6f7a86638b688e5cf2ff8d9b64335f8d2ad87ab3471f883160de85e767c5b3f",
+          "artifacts": [
+            {
+              "side": "review",
+              "run": "review-ticket-2",
+              "id": "review-summary",
+              "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 96
+            }
+          ]
+        },
+        "members": {
+          "main": {
+            "side": "main",
+            "run": "main-ticket",
+            "host": "main-host",
+            "project": "joint",
+            "status": "running",
+            "ready": {
+              "at": 1796346600000,
+              "by": "main-op",
+              "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+            },
+            "closed": null,
+            "cleanup": null,
+            "deviations": 1,
+            "reasons": [
+              "profile_changed"
+            ],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": {
+              "cores": 2,
+              "memory": 1024,
+              "scratch": 2048
+            },
+            "capacityReturned": false
+          },
+          "review": {
+            "side": "review",
+            "run": "review-ticket-2",
+            "host": "review-host",
+            "project": "joint",
+            "status": "complete",
+            "ready": {
+              "at": 1796347200000,
+              "by": "review-op",
+              "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+            },
+            "closed": {
+              "at": 1796347860000,
+              "by": "joint-reviewer",
+              "outcome": "complete"
+            },
+            "cleanup": {
+              "at": 1796347800000,
+              "by": "review-keep"
+            },
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": null,
+            "capacityReturned": true
+          }
+        },
+        "result": null,
+        "settled": null,
+        "at": 1796347920000
+      }
+    },
+    {
+      "step": 32,
+      "op": "query:observations",
+      "actor": "auditor",
+      "tick": 32,
+      "exit": 0,
+      "input": {
+        "run": "main-ticket",
+        "deviationsOnly": true
+      },
+      "output": {
+        "run": "main-ticket",
+        "applied": 2,
+        "missing": [],
+        "items": [
+          {
+            "sequence": 2,
+            "evidence": "2e22ef03953fd2fdfc15aba04c6c89ffcc8a923bc1a9aafa47fe942df28ff00c",
+            "at": 1796347560000,
+            "acceptedAt": 1796347560000,
+            "actor": "main-obs",
+            "event": "snapshot",
+            "verdict": {
+              "missing": [],
+              "reasons": [
+                "profile_changed"
+              ],
+              "unexpected": []
+            },
+            "artifacts": 0
+          }
+        ],
+        "next": null
+      }
+    },
+    {
+      "step": 33,
+      "op": "observe",
+      "request": "m-exit-3",
+      "actor": "main-obs",
+      "tick": 34,
+      "exit": 0,
+      "result": {
+        "run": "main-ticket",
+        "status": "applied",
+        "through": 3,
+        "added": [
+          {
+            "sequence": 3,
+            "reasons": [],
+            "missing": [],
+            "unexpected": []
+          }
+        ]
+      }
+    },
+    {
+      "step": 34,
+      "op": "query:trace",
+      "actor": "auditor",
+      "tick": 35,
+      "exit": 0,
+      "input": {
+        "run": "main-ticket"
+      },
+      "output": {
+        "run": "main-ticket",
+        "pair": "joint-pair",
+        "timeline": [
+          {
+            "kind": "proposal",
+            "at": 1796346060000,
+            "actor": "joint-author",
+            "proof": "e74301aab891b05f9a6c6015d09fc57b2c5b4bb0651835143be74ed917d80646"
+          },
+          {
+            "kind": "approval",
+            "at": 1796346180000,
+            "actor": "joint-reviewer",
+            "until": 1796356800000,
+            "proof": "e74301aab891b05f9a6c6015d09fc57b2c5b4bb0651835143be74ed917d80646"
+          },
+          {
+            "kind": "reservation",
+            "at": 1796346300000,
+            "actor": "main-op",
+            "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159",
+            "host": "main-host"
+          },
+          {
+            "kind": "start",
+            "at": 1796347320000,
+            "actor": "duty",
+            "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+          }
+        ],
+        "observations": [
+          {
+            "sequence": 1,
+            "received": 1796347380000,
+            "at": 1796347380000,
+            "evidence": "ac09b7212f792097b37466098dcddc1e2328cc568ecedeca0d22ac98a72cb818",
+            "verdict": {
+              "missing": [],
+              "reasons": [],
+              "unexpected": []
+            },
+            "actor": "main-obs",
+            "event": "snapshot"
+          },
+          {
+            "sequence": 2,
+            "received": 1796347560000,
+            "at": 1796347560000,
+            "evidence": "2e22ef03953fd2fdfc15aba04c6c89ffcc8a923bc1a9aafa47fe942df28ff00c",
+            "verdict": {
+              "missing": [],
+              "reasons": [
+                "profile_changed"
+              ],
+              "unexpected": []
+            },
+            "actor": "main-obs",
+            "event": "snapshot"
+          },
+          {
+            "sequence": 3,
+            "received": 1796348040000,
+            "at": 1796348040000,
+            "evidence": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f",
+            "verdict": {
+              "missing": [],
+              "reasons": [],
+              "unexpected": []
+            },
+            "actor": "main-obs",
+            "event": "exit"
+          }
+        ],
+        "omitted": 0,
+        "verifiedExit": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f"
+      }
+    },
+    {
+      "step": 35,
+      "op": "cleanup",
+      "request": "m-clean",
+      "actor": "main-keep",
+      "tick": 36,
+      "exit": 0,
+      "result": {
+        "run": "main-ticket",
+        "status": "cleaned",
+        "exit": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f"
+      }
+    },
+    {
+      "step": 36,
+      "op": "open-case",
+      "request": "main-isolation-case",
+      "actor": "joint-reviewer",
+      "tick": 37,
+      "exit": 0,
+      "result": {
+        "id": "main-isolation-case",
+        "run": "main-ticket",
+        "facts": 1
+      }
+    },
+    {
+      "step": 37,
+      "op": "close",
+      "request": "m-close-early",
+      "actor": "joint-reviewer",
+      "tick": 38,
+      "exit": 1,
+      "expectedCode": "deviation_open",
+      "error": {
+        "code": "deviation_open",
+        "message": "有差异须先明确处置"
+      }
+    },
+    {
+      "step": 38,
+      "op": "resolve-case",
+      "request": "main-case-resolve",
+      "actor": "joint-reviewer",
+      "tick": 39,
+      "exit": 0,
+      "result": {
+        "id": "main-isolation-case",
+        "disposition": "retain_for_audit",
+        "evidence": [
+          "2e22ef03953fd2fdfc15aba04c6c89ffcc8a923bc1a9aafa47fe942df28ff00c"
+        ]
+      }
+    },
+    {
+      "step": 39,
+      "op": "close",
+      "request": "m-close",
+      "actor": "joint-reviewer",
+      "tick": 40,
+      "exit": 0,
+      "result": {
+        "run": "main-ticket",
+        "status": "held",
+        "artifacts": []
+      }
+    },
+    {
+      "step": 40,
+      "op": "query:host",
+      "actor": "auditor",
+      "tick": 41,
+      "exit": 0,
+      "input": {
+        "host": "main-host"
+      },
+      "output": {
+        "host": "main-host",
+        "restricted": null,
+        "capacity": {
+          "cores": 4,
+          "memory": 4096,
+          "scratch": 8192
+        },
+        "totals": {
+          "cores": 0,
+          "memory": 0,
+          "scratch": 0
+        },
+        "rows": []
+      }
+    },
+    {
+      "step": 41,
+      "op": "query:host",
+      "actor": "auditor",
+      "tick": 41,
+      "exit": 0,
+      "input": {
+        "host": "review-host"
+      },
+      "output": {
+        "host": "review-host",
+        "restricted": null,
+        "capacity": {
+          "cores": 4,
+          "memory": 4096,
+          "scratch": 8192
+        },
+        "totals": {
+          "cores": 0,
+          "memory": 0,
+          "scratch": 0
+        },
+        "rows": []
+      }
+    },
+    {
+      "step": 42,
+      "op": "query:pair",
+      "actor": "auditor",
+      "tick": 41,
+      "exit": 0,
+      "input": {
+        "pair": "joint-pair"
+      },
+      "output": {
+        "pair": "joint-pair",
+        "phase": "operating",
+        "signal": "blocked",
+        "created": 1796346420000,
+        "by": "duty",
+        "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+        "started": {
+          "at": 1796347320000,
+          "by": "duty",
+          "note": "两侧均按获准约束就绪，宣布联合作业开始"
+        },
+        "coordination": null,
+        "release": {
+          "eligible": false,
+          "status": "blocked",
+          "blockers": [
+            {
+              "side": "main",
+              "code": "side_held"
+            }
+          ],
+          "manifest": "d6f7a86638b688e5cf2ff8d9b64335f8d2ad87ab3471f883160de85e767c5b3f",
+          "artifacts": [
+            {
+              "side": "review",
+              "run": "review-ticket-2",
+              "id": "review-summary",
+              "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 96
+            }
+          ]
+        },
+        "members": {
+          "main": {
+            "side": "main",
+            "run": "main-ticket",
+            "host": "main-host",
+            "project": "joint",
+            "status": "held",
+            "ready": {
+              "at": 1796346600000,
+              "by": "main-op",
+              "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+            },
+            "closed": {
+              "at": 1796348400000,
+              "by": "joint-reviewer",
+              "outcome": "held"
+            },
+            "cleanup": {
+              "at": 1796348160000,
+              "by": "main-keep"
+            },
+            "deviations": 1,
+            "reasons": [
+              "profile_changed"
+            ],
+            "case": "main-isolation-case",
+            "caseClosed": true,
+            "hostRestricted": null,
+            "occupied": null,
+            "capacityReturned": true
+          },
+          "review": {
+            "side": "review",
+            "run": "review-ticket-2",
+            "host": "review-host",
+            "project": "joint",
+            "status": "complete",
+            "ready": {
+              "at": 1796347200000,
+              "by": "review-op",
+              "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+            },
+            "closed": {
+              "at": 1796347860000,
+              "by": "joint-reviewer",
+              "outcome": "complete"
+            },
+            "cleanup": {
+              "at": 1796347800000,
+              "by": "review-keep"
+            },
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": null,
+            "capacityReturned": true
+          }
+        },
+        "result": null,
+        "settled": null,
+        "at": 1796348460000
+      }
+    },
+    {
+      "step": 43,
+      "op": "pair-result",
+      "request": "pair-allow-blocked",
+      "actor": "joint-reviewer",
+      "tick": 42,
+      "exit": 1,
+      "expectedCode": "pair_release_blocked",
+      "error": {
+        "code": "pair_release_blocked",
+        "message": "任一侧存在隔离偏差、异常结算或未完成清理，整组结果不得放行：main:side_held"
+      }
+    },
+    {
+      "step": 44,
+      "op": "pair-result",
+      "request": "pair-hold",
+      "actor": "joint-reviewer",
+      "tick": 43,
+      "exit": 0,
+      "result": {
+        "id": "pair-hold",
+        "pair": "joint-pair",
+        "status": "held",
+        "decision": "hold",
+        "manifest": "d6f7a86638b688e5cf2ff8d9b64335f8d2ad87ab3471f883160de85e767c5b3f",
+        "blockers": [
+          "side_held"
+        ]
+      }
+    },
+    {
+      "step": 45,
+      "op": "review-result",
+      "request": "review-result-bypass",
+      "actor": "joint-reviewer",
+      "tick": 44,
+      "exit": 1,
+      "expectedCode": "pair_result_held",
+      "error": {
+        "code": "pair_result_held",
+        "message": "整组结果已被阻止放行，不得单独发布该侧结果"
+      }
+    },
+    {
+      "step": 46,
+      "op": "query:pair",
+      "actor": "auditor",
+      "tick": 45,
+      "exit": 0,
+      "input": {
+        "pair": "joint-pair"
+      },
+      "output": {
+        "pair": "joint-pair",
+        "phase": "settled",
+        "signal": "held",
+        "created": 1796346420000,
+        "by": "duty",
+        "note": "值班人办理成对工作区：主区 T10 先到，复核区 T14 后到",
+        "started": {
+          "at": 1796347320000,
+          "by": "duty",
+          "note": "两侧均按获准约束就绪，宣布联合作业开始"
+        },
+        "coordination": null,
+        "release": {
+          "eligible": false,
+          "status": "hold",
+          "blockers": [
+            {
+              "side": "main",
+              "code": "side_held"
+            }
+          ],
+          "manifest": "d6f7a86638b688e5cf2ff8d9b64335f8d2ad87ab3471f883160de85e767c5b3f",
+          "artifacts": [
+            {
+              "side": "review",
+              "run": "review-ticket-2",
+              "id": "review-summary",
+              "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "bytes": 96
+            }
+          ]
+        },
+        "members": {
+          "main": {
+            "side": "main",
+            "run": "main-ticket",
+            "host": "main-host",
+            "project": "joint",
+            "status": "held",
+            "ready": {
+              "at": 1796346600000,
+              "by": "main-op",
+              "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+            },
+            "closed": {
+              "at": 1796348400000,
+              "by": "joint-reviewer",
+              "outcome": "held"
+            },
+            "cleanup": {
+              "at": 1796348160000,
+              "by": "main-keep"
+            },
+            "deviations": 1,
+            "reasons": [
+              "profile_changed"
+            ],
+            "case": "main-isolation-case",
+            "caseClosed": true,
+            "hostRestricted": null,
+            "occupied": null,
+            "capacityReturned": true
+          },
+          "review": {
+            "side": "review",
+            "run": "review-ticket-2",
+            "host": "review-host",
+            "project": "joint",
+            "status": "complete",
+            "ready": {
+              "at": 1796347200000,
+              "by": "review-op",
+              "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+            },
+            "closed": {
+              "at": 1796347860000,
+              "by": "joint-reviewer",
+              "outcome": "complete"
+            },
+            "cleanup": {
+              "at": 1796347800000,
+              "by": "review-keep"
+            },
+            "deviations": 0,
+            "reasons": [],
+            "case": null,
+            "caseClosed": false,
+            "hostRestricted": null,
+            "occupied": null,
+            "capacityReturned": true
+          }
+        },
+        "result": {
+          "at": 1796348580000,
+          "by": "joint-reviewer",
+          "decision": "hold",
+          "id": "pair-hold",
+          "manifest": "d6f7a86638b688e5cf2ff8d9b64335f8d2ad87ab3471f883160de85e767c5b3f",
+          "reason": "主侧隔离偏差已立案并留审计，按整组约束阻止联合结果放行",
+          "until": 1796353200000,
+          "withdrawal": null
+        },
+        "settled": {
+          "at": 1796348580000,
+          "by": "joint-reviewer",
+          "decision": "hold"
+        },
+        "at": 1796348700000
+      }
+    },
+    {
+      "step": 47,
+      "op": "query:result",
+      "actor": "joint-author",
+      "tick": 45,
+      "exit": 0,
+      "input": {
+        "run": "review-ticket-2"
+      },
+      "output": {
+        "run": "review-ticket-2",
+        "status": "awaiting_review",
+        "items": [],
+        "pair": "joint-pair",
+        "pairDecision": "hold",
+        "pairSettled": true
+      }
+    },
+    {
+      "step": 48,
+      "op": "query:result",
+      "actor": "auditor",
+      "tick": 45,
+      "exit": 0,
+      "input": {
+        "run": "main-ticket"
+      },
+      "output": {
+        "run": "main-ticket",
+        "status": "audit_only",
+        "items": [],
+        "review": null,
+        "pair": "joint-pair",
+        "pairDecision": "hold",
+        "pairSettled": true
+      }
+    },
+    {
+      "step": 49,
+      "op": "query:trace",
+      "actor": "auditor",
+      "tick": 45,
+      "exit": 0,
+      "input": {
+        "run": "main-ticket"
+      },
+      "output": {
+        "run": "main-ticket",
+        "pair": "joint-pair",
+        "timeline": [
+          {
+            "kind": "proposal",
+            "at": 1796346060000,
+            "actor": "joint-author",
+            "proof": "e74301aab891b05f9a6c6015d09fc57b2c5b4bb0651835143be74ed917d80646"
+          },
+          {
+            "kind": "approval",
+            "at": 1796346180000,
+            "actor": "joint-reviewer",
+            "until": 1796356800000,
+            "proof": "e74301aab891b05f9a6c6015d09fc57b2c5b4bb0651835143be74ed917d80646"
+          },
+          {
+            "kind": "reservation",
+            "at": 1796346300000,
+            "actor": "main-op",
+            "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159",
+            "host": "main-host"
+          },
+          {
+            "kind": "start",
+            "at": 1796347320000,
+            "actor": "duty",
+            "proof": "535437f046d2d8e2a83f44a5de1917524f43645127e3dbb829b3ca66348ab159"
+          },
+          {
+            "kind": "cleanup",
+            "at": 1796348160000,
+            "actor": "main-keep",
+            "observed": 1796348160000,
+            "exit": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f"
+          },
+          {
+            "kind": "case_open",
+            "at": 1796348220000,
+            "actor": "joint-reviewer",
+            "id": "main-isolation-case",
+            "evidence": [
+              "2e22ef03953fd2fdfc15aba04c6c89ffcc8a923bc1a9aafa47fe942df28ff00c"
+            ]
+          },
+          {
+            "kind": "case_closed",
+            "at": 1796348340000,
+            "actor": "joint-reviewer",
+            "id": "main-isolation-case",
+            "evidence": [
+              "2e22ef03953fd2fdfc15aba04c6c89ffcc8a923bc1a9aafa47fe942df28ff00c"
+            ],
+            "released": false
+          },
+          {
+            "kind": "closed",
+            "at": 1796348400000,
+            "actor": "joint-reviewer",
+            "outcome": "held",
+            "exit": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f"
+          }
+        ],
+        "observations": [
+          {
+            "sequence": 1,
+            "received": 1796347380000,
+            "at": 1796347380000,
+            "evidence": "ac09b7212f792097b37466098dcddc1e2328cc568ecedeca0d22ac98a72cb818",
+            "verdict": {
+              "missing": [],
+              "reasons": [],
+              "unexpected": []
+            },
+            "actor": "main-obs",
+            "event": "snapshot"
+          },
+          {
+            "sequence": 2,
+            "received": 1796347560000,
+            "at": 1796347560000,
+            "evidence": "2e22ef03953fd2fdfc15aba04c6c89ffcc8a923bc1a9aafa47fe942df28ff00c",
+            "verdict": {
+              "missing": [],
+              "reasons": [
+                "profile_changed"
+              ],
+              "unexpected": []
+            },
+            "actor": "main-obs",
+            "event": "snapshot"
+          },
+          {
+            "sequence": 3,
+            "received": 1796348040000,
+            "at": 1796348040000,
+            "evidence": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f",
+            "verdict": {
+              "missing": [],
+              "reasons": [],
+              "unexpected": []
+            },
+            "actor": "main-obs",
+            "event": "exit"
+          }
+        ],
+        "omitted": 0,
+        "verifiedExit": "2a19f905f1312679fc6a3243c860beb753a00a5dfe3fb92fc9f9bc036a2fe65f"
+      }
+    },
+    {
+      "step": 50,
+      "op": "query:trace",
+      "actor": "auditor",
+      "tick": 45,
+      "exit": 0,
+      "input": {
+        "run": "review-ticket-2"
+      },
+      "output": {
+        "run": "review-ticket-2",
+        "pair": "joint-pair",
+        "timeline": [
+          {
+            "kind": "proposal",
+            "at": 1796346120000,
+            "actor": "joint-author",
+            "proof": "22e2f55cc02b78f0a126b119bfbe55dadb27f6dda3e86520d35141d9a58ad7b8"
+          },
+          {
+            "kind": "approval",
+            "at": 1796346240000,
+            "actor": "joint-reviewer",
+            "until": 1796356800000,
+            "proof": "22e2f55cc02b78f0a126b119bfbe55dadb27f6dda3e86520d35141d9a58ad7b8"
+          },
+          {
+            "kind": "reservation",
+            "at": 1796347020000,
+            "actor": "review-op",
+            "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f",
+            "host": "review-host"
+          },
+          {
+            "kind": "start",
+            "at": 1796347320000,
+            "actor": "duty",
+            "proof": "391b01d49d9affad066e56d8819bc7f2fd303405f2b57611ff2c6621c2a0d69f"
+          },
+          {
+            "kind": "cleanup",
+            "at": 1796347800000,
+            "actor": "review-keep",
+            "observed": 1796347800000,
+            "exit": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1"
+          },
+          {
+            "kind": "closed",
+            "at": 1796347860000,
+            "actor": "joint-reviewer",
+            "outcome": "complete",
+            "exit": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1"
+          }
+        ],
+        "observations": [
+          {
+            "sequence": 1,
+            "received": 1796347440000,
+            "at": 1796347440000,
+            "evidence": "e6a93efa0c45936b76ee7ca8eb9fc9b9eaf87de8d81786872f35fc84d832fbb2",
+            "verdict": {
+              "missing": [],
+              "reasons": [],
+              "unexpected": []
+            },
+            "actor": "review-obs",
+            "event": "snapshot"
+          },
+          {
+            "sequence": 2,
+            "received": 1796347680000,
+            "at": 1796347680000,
+            "evidence": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1",
+            "verdict": {
+              "missing": [],
+              "reasons": [],
+              "unexpected": []
+            },
+            "actor": "review-obs",
+            "event": "exit"
+          }
+        ],
+        "omitted": 0,
+        "verifiedExit": "a7cfe9007c7980f084b3afa69bee3ecd04273bea6699c3b0f56ae37bb39bafe1"
+      }
+    }
+  ],
+  "integrity": {
+    "at": 1796348580000,
+    "head": "a50dd0f00ea248d95e4f43cd841143148c54204db641426d2d50530941331252",
+    "status": "consistent",
+    "runs": 3,
+    "cases": 1,
+    "pairs": 1,
+    "issues": []
+  },
+  "audit": {
+    "through": 26,
+    "head": "a50dd0f00ea248d95e4f43cd841143148c54204db641426d2d50530941331252",
+    "status": "verified"
+  }
+}

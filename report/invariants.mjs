@@ -1,5 +1,6 @@
 import { genesis } from '../storage/archive.mjs';
 import { deviations, lastFrame } from '../observations/frames.mjs';
+import { PAIR_SIDES, evaluatePairRelease, pairManifestOf, pairForRun } from '../admission/pairs.mjs';
 import { auditor } from '../policy/roster.mjs';
 import { hash, own } from '../policy/values.mjs';
 
@@ -37,10 +38,36 @@ function verifyRun(state, run, errors) {
   }
 }
 
+function verifyPair(state, pair, errors) {
+  for (const side of PAIR_SIDES) {
+    const binding = pair.members[side];
+    const run = own(state.runs, binding?.run);
+    if (!binding || !run) {
+      fault(errors, { id: pair.id }, 'pair', side + ' 侧引用的工作区不存在');
+      continue;
+    }
+    if (pairForRun(state, run.id)?.id !== pair.id) {
+      fault(errors, run, 'pair', '工作区没有回指到唯一的成对任务');
+    }
+    if (pair.started && !run.started) {
+      fault(errors, run, 'pair', '联合任务已启动但侧别工作区未启用');
+    }
+  }
+  if (pair.result) {
+    if (pair.result.manifest !== pairManifestOf(state, pair)) {
+      fault(errors, { id: pair.id }, 'pair', '整组结果摘要与两侧已结算产物不一致');
+    }
+    if (pair.result.decision === 'allow' && !evaluatePairRelease(state, pair, state.now).eligible) {
+      fault(errors, { id: pair.id }, 'pair', '存在阻断项时整组结果被放行');
+    }
+  }
+}
+
 export function consistency(state, actor, anchor) {
   auditor(state, actor);
   const issues = [];
   for (const run of Object.values(state.runs)) verifyRun(state, run, issues);
+  for (const pair of Object.values(state.pairs ?? {})) verifyPair(state, pair, issues);
   for (const caseItem of Object.values(state.cases)) {
     if (own(state.runs, caseItem.run)?.case !== caseItem.id) {
       issues.push({ id: caseItem.id, field: 'run', detail: '事项对应的工作区不存在' });
@@ -48,6 +75,7 @@ export function consistency(state, actor, anchor) {
   }
   return {
     at: state.now, head: anchor?.head ?? genesis, status: issues.length ? 'inconsistent' : 'consistent',
-    runs: Object.keys(state.runs).length, cases: Object.keys(state.cases).length, issues,
+    runs: Object.keys(state.runs).length, cases: Object.keys(state.cases).length,
+    pairs: Object.keys(state.pairs ?? {}).length, issues,
   };
 }
